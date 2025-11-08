@@ -1,9 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, NextRequest } from "next/server";
 import { safeParse, z } from "zod";
 import { PrismaClient } from "@prisma/client";
 import jwt from "jsonwebtoken";
 import { env } from "process";
-export async function POST(req: Request, res: Response) {
+export async function POST(req: NextRequest) {
   const userParsed = z.object({
     username: z.string().min(3).max(20),
     password: z.string().min(6).max(25),
@@ -35,8 +35,8 @@ export async function POST(req: Request, res: Response) {
 
     const token = jwt.sign({ userId }, env.JWT_SECRET as string);
     return NextResponse.json({
-      msg: "User created successfully",
-      token: token,
+      msg: "User signed in successfully",
+      token,
     });
   } catch (error) {
     return NextResponse.json(
